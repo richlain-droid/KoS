@@ -99,6 +99,28 @@ npm run dev
 
 The app will open automatically at `http://localhost:3000`
 
+## Deployment to Vercel
+
+1. **Prepare the project**:
+   - Ensure all dependencies are installed: `npm install`
+   - Build the project to verify it works: `npm run build`
+   - Add your logo file to `public/logo.png` (120px wide recommended)
+
+2. **Set up Supabase**:
+   - Create a Supabase project at https://supabase.com
+   - Go to Settings > API to get your project URL and anon key
+   - Set up authentication and database tables as needed
+
+3. **Deploy to Vercel**:
+   - Push your code to GitHub
+   - Connect your GitHub repo to Vercel at https://vercel.com
+   - Add environment variables in Vercel dashboard:
+     - `VITE_SUPABASE_URL`: Your Supabase project URL
+     - `VITE_SUPABASE_ANON_KEY`: Your Supabase anon key
+   - Deploy!
+
+The `vercel.json` configuration ensures proper routing for the SPA.
+
 ## Supabase Authentication
 
 This app now uses Supabase user authentication for login and profile lookup.

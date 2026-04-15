@@ -7,6 +7,7 @@ import { CourseProvider } from './context/CourseContext'
 import { SocialProvider } from './context/SocialContext'
 import { StatsProvider } from './context/StatsContext'
 import { TournamentHistoryProvider } from './context/TournamentHistoryContext'
+import { useAuth, AuthProvider } from './context/AuthContext'
 import Leaderboard from './pages/Leaderboard'
 import PlayerProfiles from './pages/PlayerProfiles'
 import PlayerManagement from './pages/PlayerManagement'
@@ -23,6 +24,9 @@ import YearOverYearHistory from './pages/YearOverYearHistory'
 import HallOfFame from './pages/HallOfFame'
 import TrashTalk from './pages/TrashTalk'
 import Rules from './pages/Rules'
+import RequireAuth from './components/RequireAuth'
+import Login from './pages/Login'
+import MyStats from './pages/MyStats'
 
 function AppContent() {
   const { user, loading, signOut } = useAuth();
@@ -134,9 +138,8 @@ function AppContent() {
               )}
           </div>
         </div>
+        </div>
       </nav>
-
-      {/* Routes */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <Routes>
           <Route path="/" element={<TournamentBracket />} />
